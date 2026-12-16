@@ -1,0 +1,22 @@
+{
+  "all": true,
+  "include": [
+    "packages/*/src/**/*.js",
+    "apps/*/src/**/*.js"
+  ],
+  "reporter": [
+    "text",
+    "lcov"
+  ],
+  "check-coverage": true,
+  "lines": 80,
+  "branches": 80,
+  "functions": 80,
+  "statements": 80,
+  "exclude": [
+    "**/test/**",
+    "**/src/index.js",
+    "packages/core/src/ports/**",
+    "apps/cli/src/main.js"
+  ]
+}

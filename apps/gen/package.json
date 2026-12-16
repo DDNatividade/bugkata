@@ -1,0 +1,3 @@
+{ "name": "@bugkata/gen", "version": "0.0.0", "type": "module", "private": true,
+  "description": "Generador de ejercicios con IA (fase 5). Vacío a propósito.",
+  "exports": { ".": "./src/index.js" } }
