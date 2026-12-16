@@ -49,5 +49,21 @@ export function attemptLogContract(label, factory) {
       const result = await ctx.log.current();
       assert.equal(result, undefined);
     });
+
+    it('list() devuelve todos los intentos guardados en orden', async () => {
+      const a1 = newAttempt('ej-001', new Date());
+      const a2 = newAttempt('ej-002', new Date());
+      await ctx.log.save(a1);
+      await ctx.log.save(a2);
+      const result = await ctx.log.list();
+      assert.equal(result.length, 2);
+      assert.equal(result[0].exerciseId, 'ej-001');
+      assert.equal(result[1].exerciseId, 'ej-002');
+    });
+
+    it('list() devuelve array vacío si no hay intentos', async () => {
+      const result = await ctx.log.list();
+      assert.deepEqual(result, []);
+    });
   });
 }

@@ -56,7 +56,10 @@ workspaceContract('GitWorkspace (FS)', async () => {
 });
 
 workspaceContract('InMemoryWorkspace (doble de puerto)', async () => ({
-  workspace: { materialize: async (ex) => `/tmp/fake-${ex.id}` },
+  workspace: {
+    materialize: async (ex) => `/tmp/fake-${ex.id}`,
+    workdirFor: (id) => `/tmp/fake-${id}`
+  },
   exercise: { id: 'ej-001' },
   patch: 'dummy'
 }));

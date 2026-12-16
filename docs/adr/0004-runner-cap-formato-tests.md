@@ -1,6 +1,6 @@
 # ADR 0004 — Formato de tests y comando de ejecución en ejercicios CAP
 
-Estado: **pendiente de decisión** (2026-12-16)
+Estado: **aceptada — Opción B (jest)** (2026-12-16)
 
 ## Contexto
 

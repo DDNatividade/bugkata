@@ -21,7 +21,8 @@ attemptLogContract('InMemoryAttemptLog (doble de puerto)', async () => {
         if (attempts[i].status === 'in_progress') return attempts[i];
       }
       return undefined;
-    }
+    },
+    async list() { return [...attempts]; }
   };
   return { log };
 });
