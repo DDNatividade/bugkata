@@ -1,1 +1,3 @@
-export {};
+export { makeFsVaultRepository } from './fs-vault-repository.js';
+export { makeJsonlAttemptLog } from './jsonl-attempt-log.js';
+export { makeSystemClock } from './system-clock.js';
