@@ -2,14 +2,15 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseExercise } from '@bugkata/core';
 
-/**
- * @param {{ vaultPath?: string }} [opts]
- * @returns {import('@bugkata/core/src/ports/index.js').ExerciseRepository}
- */
+/** @param {{ vaultPath?: string }} [opts] */
 export function makeFsVaultRepository(opts) {
-  const vaultPath = opts?.vaultPath ?? process.env['BUGKATA_VAULT'];
-  if (!vaultPath) throw new Error('Ruta de bóveda no configurada (BUGKATA_VAULT).');
+  const raw = opts?.vaultPath ?? process.env['BUGKATA_VAULT'];
+  if (!raw) throw new Error('Ruta de bóveda no configurada (BUGKATA_VAULT).');
+  return buildRepo(raw);
+}
 
+/** @param {string} vaultPath */
+function buildRepo(vaultPath) {
   /** @param {string} id */
   async function get(id) {
     const filePath = join(vaultPath, 'exercises', id, 'exercise.json');

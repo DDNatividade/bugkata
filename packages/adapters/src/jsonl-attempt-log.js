@@ -4,10 +4,7 @@ import { homedir } from 'node:os';
 
 const DEFAULT_LOG = join(homedir(), '.bugkata', 'attempts.jsonl');
 
-/**
- * @param {{ logPath?: string }} [opts]
- * @returns {import('@bugkata/core/src/ports/index.js').AttemptLog}
- */
+/** @param {{ logPath?: string }} [opts] */
 export function makeJsonlAttemptLog(opts) {
   const logPath = opts?.logPath ?? DEFAULT_LOG;
 
