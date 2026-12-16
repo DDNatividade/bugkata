@@ -21,5 +21,13 @@ export function workspaceContract(label, factory) {
       assert.ok(result.length > 0);
       await ctx.cleanup?.();
     });
+
+    it('workdirFor(id) devuelve una cadena no vacía', async () => {
+      const ctx = await factory();
+      const result = ctx.workspace.workdirFor('ej-001');
+      assert.equal(typeof result, 'string');
+      assert.ok(result.length > 0);
+      await ctx.cleanup?.();
+    });
   });
 }

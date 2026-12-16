@@ -12,6 +12,7 @@
  *
  * @typedef {object} Workspace  Monta la carpeta de trabajo: base fijada + bug, sin historial git.
  * @property {(exercise: Exercise, bugPatch: string) => Promise<string>} materialize  Devuelve la ruta.
+ * @property {(id: string) => string} workdirFor  Ruta determinista sin I/O.
  *
  * @typedef {object} TestRunner  Ejecuta los tests de un stack y devuelve un TestResult.
  * @property {(workdir: string) => Promise<TestResult>} run
@@ -19,6 +20,7 @@
  * @typedef {object} AttemptLog  Persistencia de intentos.
  * @property {(attempt: Attempt) => Promise<void>} save
  * @property {() => Promise<Attempt | undefined>} current
+ * @property {() => Promise<Attempt[]>} list
  *
  * @typedef {object} Clock
  * @property {() => Date} now

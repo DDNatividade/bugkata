@@ -25,5 +25,11 @@ export function makeJsonlAttemptLog(opts) {
     return undefined;
   }
 
-  return { save, current };
+  async function list() {
+    const text = await readFile(logPath, 'utf8').catch(() => null);
+    if (text === null) return [];
+    return text.trim().split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  }
+
+  return { save, current, list };
 }

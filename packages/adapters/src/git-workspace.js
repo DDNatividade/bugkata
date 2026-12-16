@@ -24,7 +24,12 @@ export function makeGitWorkspace(opts) {
     return workdir;
   }
 
-  return { materialize };
+  /** @param {string} id */
+  function workdirFor(id) {
+    return join(workBase, id);
+  }
+
+  return { materialize, workdirFor };
 }
 
 /** @param {string[]} args @param {string | undefined} cwd */
