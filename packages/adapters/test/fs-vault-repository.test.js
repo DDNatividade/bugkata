@@ -63,6 +63,16 @@ describe('FsVaultRepository — casos específicos', () => {
     await assert.rejects(repo.get('ej-invalido'), /difficulty|ticket/i);
   });
 
+  it('resuelve base.repo relativa al directorio de la bóveda', async () => {
+    const relExercise = { ...VALID, base: { ...VALID.base, repo: '../bases/dummy' } };
+    const tmpVault = await makeTmpVault(relExercise);
+    const repo = makeFsVaultRepository({ vaultPath: tmpVault });
+    const ex = await repo.get(relExercise.id);
+    assert.ok(ex.base.repo.startsWith('file://'), 'la ruta debe convertirse a URL file://');
+    assert.ok(ex.base.repo.includes('bases/dummy'));
+    await rm(tmpVault, { recursive: true, force: true });
+  });
+
   it('lanza si BUGKATA_VAULT no está definida y no se pasa vaultPath', () => {
     const original = process.env['BUGKATA_VAULT'];
     delete process.env['BUGKATA_VAULT'];

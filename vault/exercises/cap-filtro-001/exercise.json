@@ -1,0 +1,18 @@
+{
+  "id": "cap-filtro-001",
+  "stack": "cap",
+  "category": "consulta_filtro_odata",
+  "difficulty": 2,
+  "timeboxMinutes": 25,
+  "base": {
+    "repo": "../bases/bookshop-minimal.bundle",
+    "ref": "63cd99ea4d4844b9232f1bfebb9f394ce1606910"
+  },
+  "ticket": "El endpoint getBooksByAuthor devuelve todos los libros del catálogo en lugar de filtrar por el authorId recibido.",
+  "hints": [
+    "Mira la función getBooksByAuthor en srv/catalog.js.",
+    "¿El parámetro authorId se usa en alguna parte del cuerpo de la función?",
+    "Array.filter recibe un predicado; el predicado debe comprobar b.authorId === authorId."
+  ],
+  "targetTest": "filtra por autor"
+}

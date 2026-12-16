@@ -1,6 +1,9 @@
 import { execFile as nodeExecFile } from 'node:child_process';
+import { access } from 'node:fs/promises';
+import { join } from 'node:path';
 
 const TIMEOUT_MS = 60_000;
+const INSTALL_TIMEOUT_MS = 120_000;
 
 /**
  * @typedef {(bin: string, args: string[], opts: object,
@@ -10,13 +13,18 @@ const TIMEOUT_MS = 60_000;
  * @typedef {{ testResults: JestSuite[] }} JestOutput
  */
 
-/** @param {{ exec?: ExecFn }} [opts] */
+/**
+ * @param {{ exec?: ExecFn,
+ *   _nodeModulesExist?: (workdir: string) => Promise<boolean> }} [opts]
+ */
 export function makeCapTestRunner(opts) {
   const exec = opts?.exec ?? nodeExecFile;
+  const checkDeps = opts?._nodeModulesExist ?? defaultNodeModulesExist;
 
   /** @param {string} workdir @returns {Promise<import('@bugkata/core').TestResult>} */
   async function run(workdir) {
     try {
+      if (!(await checkDeps(workdir))) await installDeps(exec, workdir);
       const stdout = await spawnJest(exec, workdir);
       return parseJestOutput(stdout);
     } catch {
@@ -25,6 +33,24 @@ export function makeCapTestRunner(opts) {
   }
 
   return { run };
+}
+
+/** @param {string} workdir @returns {Promise<boolean>} */
+async function defaultNodeModulesExist(workdir) {
+  return access(join(workdir, 'node_modules')).then(() => true, () => false);
+}
+
+/**
+ * @param {ExecFn} exec
+ * @param {string} workdir
+ * @returns {Promise<void>}
+ */
+function installDeps(exec, workdir) {
+  return new Promise((resolve, reject) => {
+    exec('npm', ['install', '--prefer-offline'], { cwd: workdir, timeout: INSTALL_TIMEOUT_MS },
+      (err) => { if (err) { reject(err); return; } resolve(); }
+    );
+  });
 }
 
 /**

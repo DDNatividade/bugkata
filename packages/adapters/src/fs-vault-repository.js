@@ -1,5 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { parseExercise } from '@bugkata/core';
 
 /** @param {{ vaultPath?: string }} [opts] */
@@ -17,7 +18,11 @@ function buildRepo(vaultPath) {
     const text = await readFile(filePath, 'utf8').catch(() => {
       throw new Error(`Ejercicio no encontrado: ${id}`);
     });
-    return parseExercise(JSON.parse(text));
+    const json = JSON.parse(text);
+    if (typeof json?.base?.repo === 'string' && json.base.repo.startsWith('.')) {
+      json.base = { ...json.base, repo: pathToFileURL(resolve(vaultPath, json.base.repo)).href };
+    }
+    return parseExercise(json);
   }
 
   async function list() {
